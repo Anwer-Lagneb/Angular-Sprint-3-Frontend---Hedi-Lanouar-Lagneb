@@ -1,0 +1,7 @@
+<h1 class="h3 mb-3">Ajouter un composant</h1>
+<form #form="ngForm" (ngSubmit)="ajouterComponent()" class="row g-3">
+  <div class="col-md-6"><label class="form-label" for="nomComponent">Nom du composant</label><input id="nomComponent" class="form-control" name="nomComponent" [(ngModel)]="component.nomComponent" required></div>
+  <div class="col-md-6"><label class="form-label" for="prixComponent">Prix</label><input id="prixComponent" class="form-control" type="number" min="0" name="prixComponent" [(ngModel)]="component.prixComponent" required></div>
+  <div class="col-md-6"><label class="form-label" for="categorie">Catégorie</label><select id="categorie" class="form-select" name="categorie" [(ngModel)]="newIdCat"><option [ngValue]="undefined">Choisir une catégorie</option><option *ngFor="let category of categories" [ngValue]="category.idCat">{{ category.nomCat }}</option></select></div>
+  <div class="col-12"><button class="btn btn-primary" type="submit" [disabled]="form.invalid">Enregistrer</button></div>
+</form>

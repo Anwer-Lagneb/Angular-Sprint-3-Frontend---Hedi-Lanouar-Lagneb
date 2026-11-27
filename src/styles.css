@@ -1,0 +1,4 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+body { background: #f7f8fa; }
+main { min-height: calc(100vh - 56px); }

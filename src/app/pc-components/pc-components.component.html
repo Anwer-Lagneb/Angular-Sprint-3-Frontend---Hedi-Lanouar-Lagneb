@@ -1,0 +1,18 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Liste des composants PC</h1>
+  <a class="btn btn-primary" routerLink="/add">Ajouter un composant</a>
+</div>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Id</th><th>Nom</th><th>Prix</th><th>Date de création</th><th>Catégorie</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let component of components">
+        <td>{{ component.idComponent }}</td><td>{{ component.nomComponent }}</td>
+        <td>{{ component.prixComponent }}</td><td>{{ component.dateCreation | date:'dd/MM/yyyy' }}</td>
+        <td>{{ component.categorie?.nomCat || 'Aucune catégorie' }}</td>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/edit', component.idComponent]">Modifier</a><button class="btn btn-sm btn-outline-danger" (click)="supprimerComponent(component)">Supprimer</button></td>
+      </tr>
+      <tr *ngIf="components.length === 0"><td colspan="6" class="text-center">Aucun composant enregistré.</td></tr>
+    </tbody>
+  </table>
+</div>

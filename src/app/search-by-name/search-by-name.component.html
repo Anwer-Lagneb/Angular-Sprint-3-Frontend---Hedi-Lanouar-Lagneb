@@ -1,0 +1,3 @@
+<h1 class="h3 mb-3">Recherche par nom</h1>
+<form class="row g-2 mb-3" (ngSubmit)="rechercher()"><div class="col-auto"><input class="form-control" name="nom" [(ngModel)]="nom" placeholder="Nom du composant" required></div><div class="col-auto"><button class="btn btn-primary">Rechercher</button></div></form>
+<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Id</th><th>Nom</th><th>Prix</th><th>Catégorie</th></tr></thead><tbody><tr *ngFor="let component of components"><td>{{ component.idComponent }}</td><td>{{ component.nomComponent }}</td><td>{{ component.prixComponent }}</td><td>{{ component.categorie?.nomCat }}</td></tr><tr *ngIf="components.length === 0"><td colspan="4">Aucun résultat.</td></tr></tbody></table></div>
